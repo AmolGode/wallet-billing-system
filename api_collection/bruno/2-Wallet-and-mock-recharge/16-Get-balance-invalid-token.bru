@@ -1,0 +1,39 @@
+meta {
+  name: Get balance - invalid token
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{base_url}}/wallet/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer not.a.valid.jwt
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Expected: 401 Invalid token
+
+  ```json
+  {
+    "detail": "Given token not valid for any token type",
+    "code": "token_not_valid",
+    "messages": [
+      {
+        "token_class": "AccessToken",
+        "token_type": "access",
+        "message": "Token is invalid"
+      }
+    ]
+  }
+  ```
+}

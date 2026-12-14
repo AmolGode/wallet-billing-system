@@ -1,0 +1,37 @@
+meta {
+  name: Assign twice
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e}}/assign/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "provider_id": "{{provider_id}}"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Cannot assign an assigned session
+
+  ```json
+  {
+    "detail": "Cannot 'assign' a session that is 'assigned'."
+  }
+  ```
+}

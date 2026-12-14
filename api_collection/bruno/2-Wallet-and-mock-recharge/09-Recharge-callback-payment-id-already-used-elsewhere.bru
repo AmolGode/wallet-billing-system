@@ -1,0 +1,41 @@
+meta {
+  name: Recharge callback - payment id already used elsewhere
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference_reuse}}",
+    "gateway_payment_id": "{{payment_id}}",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  The same gateway_payment_id cannot be used for a different recharge.
+
+  Expected: 400 gateway_payment_id already used
+
+  ```json
+  {
+    "gateway_payment_id": "This gateway_payment_id is already used by another recharge."
+  }
+  ```
+}

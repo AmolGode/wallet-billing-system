@@ -1,0 +1,39 @@
+meta {
+  name: Recharge - invalid amount
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "amount": "-5"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Amount must be positive
+
+  ```json
+  {
+    "amount": [
+      "Ensure this value is greater than or equal to 0.01."
+    ]
+  }
+  ```
+}

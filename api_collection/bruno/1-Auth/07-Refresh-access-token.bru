@@ -1,0 +1,39 @@
+meta {
+  name: Refresh access token
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/auth/refresh/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "refresh": "{{user_refresh}}"
+  }
+}
+
+script:post-response {
+  bru.setVar('user_access', res.body.access);
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Exchange the refresh token for a new access token (access lives 60 min, refresh 1 day). Saves user_access.
+
+  Expected: 200 OK
+
+  ```json
+  {
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgxLCJpYXQiOjE3OTcyNzUxODEsImp0aSI6IjUwZTA0MmMwMDVjYzQzZDE4MzRhNmNkMGZiOWJlY2Q2IiwidXNlcl9pZCI6IjEifQ.PWtlbbB2-7Avvj0akMLWVmYPzsEIk4VOmUuEnNJ1G4Y"
+  }
+  ```
+}

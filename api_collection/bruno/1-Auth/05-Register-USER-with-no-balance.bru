@@ -1,0 +1,49 @@
+meta {
+  name: Register USER with no balance
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{poor_name}}",
+    "password": "Pass@123",
+    "role": "USER"
+  }
+}
+
+script:pre-request {
+  bru.setVar('poor_name', 'poor_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('poor_access', res.body.access);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  A user who never recharges. Used for the "cannot start, balance below 5 minutes" example. Saves poor_access.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 5,
+    "username": "poor",
+    "role": "USER",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgxLCJpYXQiOjE3OTcyNzUxODEsImp0aSI6IjhkMDBmNDU0MzdkNDQ4MzU5ZmNlZGEzYmE5MWIwNjNhIiwidXNlcl9pZCI6IjUifQ._G4IDg2RIs2D7F33i7RV1QLC7kIbXmO_FBz8ptuDY80",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MSwiaWF0IjoxNzk3Mjc1MTgxLCJqdGkiOiIyMDhmNGVkMTk5Nzg0OGQ1OGIwYTYwNTczMWEwMTQxYSIsInVzZXJfaWQiOiI1In0.Lt7L6eeYLd7tE8qNx4NEk3FJ-WKUuJcfGN0ilrrz8OU"
+  }
+  ```
+}

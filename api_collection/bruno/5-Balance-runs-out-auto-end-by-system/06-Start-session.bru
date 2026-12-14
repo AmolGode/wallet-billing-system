@@ -1,0 +1,45 @@
+meta {
+  name: Start session
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_b}}/start/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user2_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Expected: 200 OK
+
+  ```json
+  {
+    "id": 3,
+    "status": "in_progress",
+    "user": 3,
+    "provider": 2,
+    "rate_per_min": "50.00",
+    "started_at": "2026-12-14T13:16:40Z",
+    "ended_at": null,
+    "billed_minutes": 1,
+    "total_charged": "50.00",
+    "ended_by": null,
+    "wallet_balance": "200.00"
+  }
+  ```
+}

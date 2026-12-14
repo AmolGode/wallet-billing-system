@@ -1,0 +1,49 @@
+meta {
+  name: Assign provider (USER)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id}}/assign/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "provider_id": "{{provider_id}}"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  unassigned -> assigned.
+
+  Expected: 200 OK
+
+  ```json
+  {
+    "id": 1,
+    "status": "assigned",
+    "user": 1,
+    "provider": 2,
+    "rate_per_min": null,
+    "started_at": null,
+    "ended_at": null,
+    "billed_minutes": 0,
+    "total_charged": "0.00",
+    "ended_by": null,
+    "wallet_balance": "500.00"
+  }
+  ```
+}

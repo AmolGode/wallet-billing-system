@@ -1,0 +1,37 @@
+meta {
+  name: Register PROVIDER without rate
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "norate",
+    "password": "Pass@123",
+    "role": "PROVIDER"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Provider needs rate_per_min
+
+  ```json
+  {
+    "rate_per_min": [
+      "rate_per_min is required for a PROVIDER."
+    ]
+  }
+  ```
+}

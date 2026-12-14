@@ -1,0 +1,31 @@
+meta {
+  name: Create session - no token
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{base_url}}/sessions/
+  body: json
+  auth: none
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Expected: 401 No token
+
+  ```json
+  {
+    "detail": "Authentication credentials were not provided."
+  }
+  ```
+}

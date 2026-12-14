@@ -1,0 +1,49 @@
+meta {
+  name: Register second USER
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{user2_name}}",
+    "password": "Pass@123",
+    "role": "USER"
+  }
+}
+
+script:pre-request {
+  bru.setVar('user2_name', 'other_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('user2_access', res.body.access);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Used to demo permission errors (another user touching my session). Saves user2_access.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 3,
+    "username": "other",
+    "role": "USER",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgxLCJpYXQiOjE3OTcyNzUxODEsImp0aSI6IjgwZWRjNzY3ZWM5ODQ2ZTRhMWYxNGFhM2I4N2Q2ZWY4IiwidXNlcl9pZCI6IjMifQ.SqBZDXyaYGABSfR9-jBJvnEYmu0kJyMqykxWrk4p2wE",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MSwiaWF0IjoxNzk3Mjc1MTgxLCJqdGkiOiI3MTEwMTZkOThjYjQ0NjE1OTk3YzJjMWIxZjVkMDI1YyIsInVzZXJfaWQiOiIzIn0.U36QEiCIRKqAiLvQlzR_Sdmud32IYvVzko58OJfE3cM"
+  }
+  ```
+}

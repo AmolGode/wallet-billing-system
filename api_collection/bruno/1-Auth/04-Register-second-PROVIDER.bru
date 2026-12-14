@@ -1,0 +1,50 @@
+meta {
+  name: Register second PROVIDER
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{provider2_name}}",
+    "password": "Pass@123",
+    "role": "PROVIDER",
+    "rate_per_min": "20.00"
+  }
+}
+
+script:pre-request {
+  bru.setVar('provider2_name', 'doc2_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('provider2_access', res.body.access);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Used to demo "provider not assigned to this session". Saves provider2_access.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 4,
+    "username": "doc2",
+    "role": "PROVIDER",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgxLCJpYXQiOjE3OTcyNzUxODEsImp0aSI6IjBmOTQ2ZjZiOTdkZTQwNjJhMjE2MTMwZDVmNjdmM2ZhIiwidXNlcl9pZCI6IjQifQ.MQTs6hLV4t84Kh3RBzgWS-BuyX_GL5y-Ufx1xSDrdeE",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MSwiaWF0IjoxNzk3Mjc1MTgxLCJqdGkiOiI1ZTQ2NDFkYjk2NjY0ODg0OWExYmUxODQ3Nzg3MTk0MiIsInVzZXJfaWQiOiI0In0.Iy4ErVCh9xrcs3xnfrQ0g5G3v5NBAszhCKsfdoRahho"
+  }
+  ```
+}

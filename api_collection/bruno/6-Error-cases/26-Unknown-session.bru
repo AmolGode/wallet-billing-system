@@ -1,0 +1,35 @@
+meta {
+  name: Unknown session
+  type: http
+  seq: 26
+}
+
+post {
+  url: {{base_url}}/sessions/999999/start/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
+
+docs {
+  Expected: 404 Session not found
+
+  ```json
+  {
+    "detail": "Session not found."
+  }
+  ```
+}

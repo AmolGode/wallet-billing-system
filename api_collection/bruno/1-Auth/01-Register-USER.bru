@@ -1,0 +1,50 @@
+meta {
+  name: Register USER
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{user_name}}",
+    "password": "Pass@123",
+    "role": "USER"
+  }
+}
+
+script:pre-request {
+  bru.setVar('user_name', 'amol_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('user_access', res.body.access);
+  bru.setVar('user_refresh', res.body.refresh);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Creates the user, an empty wallet (balance 0.00) and a JWT pair (access + refresh). Saves user_access and user_refresh.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 1,
+    "username": "amol",
+    "role": "USER",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgwLCJpYXQiOjE3OTcyNzUxODAsImp0aSI6ImZlY2Q3MWYxMWI5YTQ0MDRiMjY0ZWQ4OGQyNjBiMGRhIiwidXNlcl9pZCI6IjEifQ.qrJ18zrRQ7BKaS68M-e0oadoYIapOqRsLVVaNsQjnNM",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MCwiaWF0IjoxNzk3Mjc1MTgwLCJqdGkiOiI4ODNiMzU3MzdkZGI0ZjE0OTEwMjhmZjY3ODMyZTUzNSIsInVzZXJfaWQiOiIxIn0.LPmyQfRKgCJtzGs3layaPfX36j79FGdxMMAkubRaOzs"
+  }
+  ```
+}

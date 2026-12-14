@@ -1,0 +1,43 @@
+meta {
+  name: Recharge - initiate (50, for payment-id reuse demo)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "amount": "50.00"
+  }
+}
+
+script:post-response {
+  bru.setVar('reference_reuse', res.body.reference);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Expected: 201 Created
+
+  ```json
+  {
+    "reference": "RCH-20261214-BF7C0A",
+    "amount": "50.00",
+    "status": "pending"
+  }
+  ```
+}

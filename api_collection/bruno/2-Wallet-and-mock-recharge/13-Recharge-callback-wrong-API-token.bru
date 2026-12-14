@@ -1,0 +1,39 @@
+meta {
+  name: Recharge callback - wrong API token
+  type: http
+  seq: 13
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: wrong-token
+}
+
+body:json {
+  {
+    "reference": "{{reference_reuse}}",
+    "gateway_payment_id": "pay_x",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Expected: 401 Wrong callback API token
+
+  ```json
+  {
+    "detail": "Invalid or missing callback API token."
+  }
+  ```
+}

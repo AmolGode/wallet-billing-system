@@ -1,0 +1,31 @@
+meta {
+  name: Another USER views my session
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{base_url}}/sessions/{{session_id_e}}/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user2_access}}
+}
+
+tests {
+  test("status is 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  Expected: 403 You are not part of this session
+
+  ```json
+  {
+    "detail": "You are not part of this session."
+  }
+  ```
+}

@@ -1,0 +1,51 @@
+meta {
+  name: Register PROVIDER (rate 50/min)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{provider_name}}",
+    "password": "Pass@123",
+    "role": "PROVIDER",
+    "rate_per_min": "50.00"
+  }
+}
+
+script:pre-request {
+  bru.setVar('provider_name', 'doc_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('provider_access', res.body.access);
+  bru.setVar('provider_id', res.body.id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Saves provider_access and provider_id.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 2,
+    "username": "doc",
+    "role": "PROVIDER",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgwLCJpYXQiOjE3OTcyNzUxODAsImp0aSI6Ijk5YTlmZGRmYTk2ZDQ1MzdhNTZkN2IwMjg1NDYzMWZiIiwidXNlcl9pZCI6IjIifQ.LCfO1zm0l4tabB6TQG1au223WNLf30b6n0jjJe3V8lo",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MCwiaWF0IjoxNzk3Mjc1MTgwLCJqdGkiOiJmZGE1MzJlMzA2M2Q0NTllODQyZTUyMzkyYWUzZTJhZCIsInVzZXJfaWQiOiIyIn0.yzf-KaQXtWQ3k40zI4HeHqEe4nDYIAUYGPLjbx_LkaI"
+  }
+  ```
+}

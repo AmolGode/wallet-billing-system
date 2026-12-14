@@ -1,0 +1,35 @@
+meta {
+  name: Bill a session that has not started
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e}}/bill/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Cannot bill an unassigned session
+
+  ```json
+  {
+    "detail": "Cannot bill a session that is 'unassigned'."
+  }
+  ```
+}

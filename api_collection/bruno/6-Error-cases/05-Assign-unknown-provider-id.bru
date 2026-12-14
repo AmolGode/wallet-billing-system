@@ -1,0 +1,37 @@
+meta {
+  name: Assign unknown provider id
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e}}/assign/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "provider_id": 99999
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Provider not found
+
+  ```json
+  {
+    "detail": "Provider not found."
+  }
+  ```
+}

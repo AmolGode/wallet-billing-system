@@ -1,0 +1,38 @@
+meta {
+  name: Login
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{base_url}}/auth/login/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{user_name}}",
+    "password": "Pass@123"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Returns the JWT access + refresh tokens and the role.
+
+  Expected: 200 OK
+
+  ```json
+  {
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzk3Mjc4NzgxLCJpYXQiOjE3OTcyNzUxODEsImp0aSI6Ijc2MzIzYTI4Nzc3NzQyNDFiOTk3ZDdmZWIyZmZiYTUyIiwidXNlcl9pZCI6IjEifQ.D_xSSh6h1RLgCC2VRXDu40gK5SpJWLrxn4wronNEQhI",
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc5NzM2MTU4MSwiaWF0IjoxNzk3Mjc1MTgxLCJqdGkiOiJhOGMwMzU3NjBlM2M0MDdkYmJkMjI2ZTNjZmIzNzdjOCIsInVzZXJfaWQiOiIxIn0.ZpuSyeiHpvmTWOF1IoI4G6-pqKSanDPrDavYc18UrEU",
+    "role": "USER"
+  }
+  ```
+}

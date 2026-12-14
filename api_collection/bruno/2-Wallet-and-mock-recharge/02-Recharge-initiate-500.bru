@@ -1,0 +1,49 @@
+meta {
+  name: Recharge - initiate (500)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {
+    "amount": "500.00"
+  }
+}
+
+script:pre-request {
+  bru.setVar('payment_id', 'pay_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('reference', res.body.reference);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Creates a PENDING recharge. Nothing is credited yet. Saves reference and a fresh payment_id.
+
+  Expected: 201 Created
+
+  ```json
+  {
+    "reference": "RCH-20261214-59EF5B",
+    "amount": "500.00",
+    "status": "pending"
+  }
+  ```
+}

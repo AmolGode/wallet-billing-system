@@ -1,0 +1,37 @@
+meta {
+  name: Recharge callback - missing API token
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "reference": "{{reference_reuse}}",
+    "gateway_payment_id": "pay_x",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  The webhook needs the X-API-Token header. Without it nothing is credited.
+
+  Expected: 401 Missing callback API token
+
+  ```json
+  {
+    "detail": "Invalid or missing callback API token."
+  }
+  ```
+}

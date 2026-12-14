@@ -1,0 +1,44 @@
+meta {
+  name: Recharge callback - success (credits wallet)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference}}",
+    "gateway_payment_id": "{{payment_id}}",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Mock gateway webhook. Authenticated with the shared API token in the X-API-Token header (variable callback_token), no user JWT. First success callback: credited = true.
+
+  Expected: 200 First callback: credited true
+
+  ```json
+  {
+    "reference": "RCH-20261214-59EF5B",
+    "status": "success",
+    "credited": true,
+    "balance": "500.00"
+  }
+  ```
+}

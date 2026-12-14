@@ -1,0 +1,44 @@
+meta {
+  name: Recharge callback - failed
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference_failed}}",
+    "gateway_payment_id": "pay_failed_001",
+    "status": "failed"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  A failed payment marks the recharge failed and credits nothing.
+
+  Expected: 200 Failed payment: credited false
+
+  ```json
+  {
+    "reference": "RCH-20261214-AA11F0",
+    "status": "failed",
+    "credited": false,
+    "balance": "500.00"
+  }
+  ```
+}

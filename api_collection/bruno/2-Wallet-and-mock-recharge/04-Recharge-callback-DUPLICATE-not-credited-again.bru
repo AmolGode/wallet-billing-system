@@ -1,0 +1,44 @@
+meta {
+  name: Recharge callback - DUPLICATE (not credited again)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference}}",
+    "gateway_payment_id": "{{payment_id}}",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  IDEMPOTENCY: the same callback again. Returns 200, credited = false, balance unchanged. Send it as many times as you like.
+
+  Expected: 200 Duplicate callback: credited false
+
+  ```json
+  {
+    "reference": "RCH-20261214-59EF5B",
+    "status": "success",
+    "credited": false,
+    "balance": "500.00"
+  }
+  ```
+}

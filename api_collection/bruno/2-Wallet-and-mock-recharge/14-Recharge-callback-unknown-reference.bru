@@ -1,0 +1,39 @@
+meta {
+  name: Recharge callback - unknown reference
+  type: http
+  seq: 14
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "RCH-NOPE",
+    "gateway_payment_id": "pay_x",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 404", function () {
+    expect(res.getStatus()).to.equal(404);
+  });
+}
+
+docs {
+  Expected: 404 Unknown reference
+
+  ```json
+  {
+    "detail": "Unknown recharge reference."
+  }
+  ```
+}

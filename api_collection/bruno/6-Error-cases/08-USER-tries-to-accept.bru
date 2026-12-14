@@ -1,0 +1,35 @@
+meta {
+  name: USER tries to accept
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e}}/accept/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  Expected: 403 Only a PROVIDER can accept
+
+  ```json
+  {
+    "detail": "Only a PROVIDER can do this."
+  }
+  ```
+}

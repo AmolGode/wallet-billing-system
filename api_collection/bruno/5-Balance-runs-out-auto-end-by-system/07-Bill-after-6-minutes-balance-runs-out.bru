@@ -1,0 +1,50 @@
+meta {
+  name: Bill after 6+ minutes - balance runs out
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_b}}/bill/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user2_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Minutes 1-5 are paid (250). Minute 6 cannot be paid: session completed, ended_by = "system: Insufficient Balance", wallet 0.00.
+
+  Live run: wait about 5 minutes (or let the background worker end it automatically).
+
+  Expected: 200 Ended by system: Insufficient Balance
+
+  ```json
+  {
+    "id": 3,
+    "status": "completed",
+    "user": 3,
+    "provider": 2,
+    "rate_per_min": "50.00",
+    "started_at": "2026-12-14T13:16:40Z",
+    "ended_at": "2026-12-14T13:21:40Z",
+    "billed_minutes": 5,
+    "total_charged": "250.00",
+    "ended_by": "system: Insufficient Balance",
+    "wallet_balance": "0.00",
+    "charged_now": "200.00"
+  }
+  ```
+}

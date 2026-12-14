@@ -1,0 +1,41 @@
+meta {
+  name: Recharge callback - invalid status
+  type: http
+  seq: 11
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference_reuse}}",
+    "gateway_payment_id": "pay_x",
+    "status": "pending"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Status must be success or failed
+
+  ```json
+  {
+    "status": [
+      "\"pending\" is not a valid choice."
+    ]
+  }
+  ```
+}

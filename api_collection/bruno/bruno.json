@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "Wallet-Based Per-Minute Session Billing",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

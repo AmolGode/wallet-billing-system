@@ -1,0 +1,47 @@
+meta {
+  name: End session (PROVIDER)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_p}}/end/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{provider_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  ended_by = provider.
+
+  Expected: 200 Ended by provider
+
+  ```json
+  {
+    "id": 2,
+    "status": "completed",
+    "user": 1,
+    "provider": 2,
+    "rate_per_min": "50.00",
+    "started_at": "2026-12-14T13:03:20Z",
+    "ended_at": "2026-12-14T13:03:30Z",
+    "billed_minutes": 1,
+    "total_charged": "50.00",
+    "ended_by": "provider",
+    "wallet_balance": "350.00"
+  }
+  ```
+}

@@ -1,0 +1,27 @@
+meta {
+  name: Get balance - no token
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{base_url}}/wallet/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status is 401", function () {
+    expect(res.getStatus()).to.equal(401);
+  });
+}
+
+docs {
+  Expected: 401 No token
+
+  ```json
+  {
+    "detail": "Authentication credentials were not provided."
+  }
+  ```
+}

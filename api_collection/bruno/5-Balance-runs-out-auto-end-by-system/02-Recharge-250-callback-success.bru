@@ -1,0 +1,42 @@
+meta {
+  name: Recharge 250 - callback success
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/callback/
+  body: json
+  auth: none
+}
+
+headers {
+  X-API-Token: {{callback_token}}
+}
+
+body:json {
+  {
+    "reference": "{{reference2}}",
+    "gateway_payment_id": "{{payment_id2}}",
+    "status": "success"
+  }
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Expected: 200 OK
+
+  ```json
+  {
+    "reference": "RCH-20261214-071466",
+    "status": "success",
+    "credited": true,
+    "balance": "250.00"
+  }
+  ```
+}

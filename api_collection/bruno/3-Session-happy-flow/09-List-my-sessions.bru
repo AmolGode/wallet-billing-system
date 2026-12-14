@@ -1,0 +1,42 @@
+meta {
+  name: List my sessions
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{base_url}}/sessions/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Expected: 200 OK
+
+  ```json
+  [
+    {
+      "id": 1,
+      "status": "completed",
+      "user": 1,
+      "provider": 2,
+      "rate_per_min": "50.00",
+      "started_at": "2026-12-14T13:00:00Z",
+      "ended_at": "2026-12-14T13:01:30Z",
+      "billed_minutes": 2,
+      "total_charged": "100.00",
+      "ended_by": "user"
+    }
+  ]
+  ```
+}

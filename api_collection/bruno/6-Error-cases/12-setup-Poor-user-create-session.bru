@@ -1,0 +1,49 @@
+meta {
+  name: (setup) Poor user: create session
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{base_url}}/sessions/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{poor_access}}
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  bru.setVar('session_id_poor', res.body.id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 5,
+    "status": "unassigned",
+    "user": 5,
+    "provider": null,
+    "rate_per_min": null,
+    "started_at": null,
+    "ended_at": null,
+    "billed_minutes": 0,
+    "total_charged": "0.00",
+    "ended_by": null,
+    "wallet_balance": "0.00"
+  }
+  ```
+}

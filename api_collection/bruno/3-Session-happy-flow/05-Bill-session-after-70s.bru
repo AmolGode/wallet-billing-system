@@ -1,0 +1,50 @@
+meta {
+  name: Bill session (after 70s)
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id}}/bill/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Charges every minute that is due and not billed yet. Call it any time (client, cron, or the background worker does it).
+
+  Live run: wait about 60 seconds after Start to see minute 2 charged.
+
+  Expected: 200 Minute 2 charged
+
+  ```json
+  {
+    "id": 1,
+    "status": "in_progress",
+    "user": 1,
+    "provider": 2,
+    "rate_per_min": "50.00",
+    "started_at": "2026-12-14T13:00:00Z",
+    "ended_at": null,
+    "billed_minutes": 2,
+    "total_charged": "100.00",
+    "ended_by": null,
+    "wallet_balance": "400.00",
+    "charged_now": "50.00"
+  }
+  ```
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Register duplicate username
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/auth/register/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "username": "{{user_name}}",
+    "password": "Pass@123",
+    "role": "USER"
+  }
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Expected: 400 Username already taken
+
+  ```json
+  {
+    "username": [
+      "Username already taken."
+    ]
+  }
+  ```
+}

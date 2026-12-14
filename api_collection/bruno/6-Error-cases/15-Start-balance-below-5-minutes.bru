@@ -1,0 +1,37 @@
+meta {
+  name: Start - balance below 5 minutes
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_poor}}/start/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{poor_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 400", function () {
+    expect(res.getStatus()).to.equal(400);
+  });
+}
+
+docs {
+  Balance 0.00 < 5 x 50. The session does not start and nothing is charged.
+
+  Expected: 400 Insufficient balance to start
+
+  ```json
+  {
+    "detail": "Insufficient balance: need at least 250.00 (5 x 50.00) to start."
+  }
+  ```
+}

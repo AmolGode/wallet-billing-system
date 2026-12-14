@@ -1,0 +1,47 @@
+meta {
+  name: Start session (USER)
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id}}/start/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  accepted_by_provider -> in_progress. Needs balance >= 5 x rate (250 here). Freezes the rate and charges minute 1.
+
+  Expected: 200 Started: minute 1 charged
+
+  ```json
+  {
+    "id": 1,
+    "status": "in_progress",
+    "user": 1,
+    "provider": 2,
+    "rate_per_min": "50.00",
+    "started_at": "2026-12-14T13:00:00Z",
+    "ended_at": null,
+    "billed_minutes": 1,
+    "total_charged": "50.00",
+    "ended_by": null,
+    "wallet_balance": "450.00"
+  }
+  ```
+}

@@ -1,0 +1,33 @@
+meta {
+  name: Get balance
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/wallet/
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Current wallet balance. Starts at 0.00.
+
+  Expected: 200 OK
+
+  ```json
+  {
+    "balance": "0.00"
+  }
+  ```
+}

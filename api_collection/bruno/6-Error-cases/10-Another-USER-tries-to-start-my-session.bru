@@ -1,0 +1,35 @@
+meta {
+  name: Another USER tries to start my session
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e}}/start/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user2_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  Expected: 403 Only the session owner
+
+  ```json
+  {
+    "detail": "Only the session owner can do this."
+  }
+  ```
+}

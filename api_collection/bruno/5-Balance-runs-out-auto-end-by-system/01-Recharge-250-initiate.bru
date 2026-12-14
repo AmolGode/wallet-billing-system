@@ -1,0 +1,47 @@
+meta {
+  name: Recharge 250 - initiate
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/wallet/recharge/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user2_access}}
+}
+
+body:json {
+  {
+    "amount": "250.00"
+  }
+}
+
+script:pre-request {
+  bru.setVar('payment_id2', 'pay2_' + Date.now());
+}
+
+script:post-response {
+  bru.setVar('reference2', res.body.reference);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Expected: 201 Created
+
+  ```json
+  {
+    "reference": "RCH-20261214-071466",
+    "amount": "250.00",
+    "status": "pending"
+  }
+  ```
+}

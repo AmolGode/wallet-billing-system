@@ -1,0 +1,45 @@
+meta {
+  name: (setup) Accept
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{base_url}}/sessions/{{session_id_e2}}/accept/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{provider_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 200", function () {
+    expect(res.getStatus()).to.equal(200);
+  });
+}
+
+docs {
+  Expected: 200 OK
+
+  ```json
+  {
+    "id": 6,
+    "status": "accepted_by_provider",
+    "user": 1,
+    "provider": 2,
+    "rate_per_min": null,
+    "started_at": null,
+    "ended_at": null,
+    "billed_minutes": 0,
+    "total_charged": "0.00",
+    "ended_by": null,
+    "wallet_balance": "300.00"
+  }
+  ```
+}

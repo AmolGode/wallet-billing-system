@@ -1,0 +1,49 @@
+meta {
+  name: (setup) Second session ready
+  type: http
+  seq: 18
+}
+
+post {
+  url: {{base_url}}/sessions/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{user_access}}
+}
+
+body:json {
+  {}
+}
+
+script:post-response {
+  bru.setVar('session_id_e2', res.body.id);
+}
+
+tests {
+  test("status is 201", function () {
+    expect(res.getStatus()).to.equal(201);
+  });
+}
+
+docs {
+  Expected: 201 Created
+
+  ```json
+  {
+    "id": 6,
+    "status": "unassigned",
+    "user": 1,
+    "provider": null,
+    "rate_per_min": null,
+    "started_at": null,
+    "ended_at": null,
+    "billed_minutes": 0,
+    "total_charged": "0.00",
+    "ended_by": null,
+    "wallet_balance": "300.00"
+  }
+  ```
+}

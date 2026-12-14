@@ -1,0 +1,35 @@
+meta {
+  name: PROVIDER tries to create a session
+  type: http
+  seq: 25
+}
+
+post {
+  url: {{base_url}}/sessions/
+  body: json
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{provider_access}}
+}
+
+body:json {
+  {}
+}
+
+tests {
+  test("status is 403", function () {
+    expect(res.getStatus()).to.equal(403);
+  });
+}
+
+docs {
+  Expected: 403 Only a USER can do this
+
+  ```json
+  {
+    "detail": "Only a USER can do this."
+  }
+  ```
+}
