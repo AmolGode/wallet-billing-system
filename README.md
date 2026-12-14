@@ -4,6 +4,16 @@ Backend for a paid 1:1 consultation session: a prepaid wallet, a mock recharge f
 
 Stack: Django 5.2, Django REST Framework, PostgreSQL, JWT (simplejwt), pytest.
 
+## Brief note: how it is built
+
+- **State transitions:** one table of allowed moves; anything else returns 400. Every change is stored in a history table.
+- **Billing:** prepaid per minute. One function, `bill_session`, charges only the minutes that are due and not yet charged.
+- **Insufficient balance:** if the next minute cannot be paid, the system ends the session and the wallet stays unchanged (never negative).
+- **Daemon thread:** every 5 seconds it finds `in_progress` sessions and calls `bill_session` for each, so billing and auto-end happen without any API call. The `/bill/` endpoint calls the same function.
+- **Idempotency:** unique `gateway_payment_id` (recharge callback credits once) and unique (session, minute) (a minute is billed once), backed by row locks.
+
+More detail: [docs/IMPLEMENTATION_NOTES.md](docs/IMPLEMENTATION_NOTES.md).
+
 ## Setup
 
 Requirements: Python 3.12+ and a running PostgreSQL.
