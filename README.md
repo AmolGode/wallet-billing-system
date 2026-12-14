@@ -27,6 +27,19 @@ DB settings are in `config/settings.py` (`DATABASES`): database `wallet_billing`
 
 The API is served at `http://127.0.0.1:8000/api/v1/`.
 
+## What the assignment evaluates, and where to find it
+
+The assignment focuses on: State transitions, Wallet balance, Per-minute billing, Insufficient balance, Idempotency, Tests. Here is each one in plain words, with the code and the test that proves it.
+
+| Focus area | How it is handled | Code | Test |
+|---|---|---|---|
+| **State transitions** | One table of allowed moves (`unassigned -> assigned -> accepted_by_provider -> in_progress -> completed`). Any other move returns HTTP 400 with a clear message. Every change is saved in a history table. | `consultations/state_machine.py` | `test_invalid_transition_returns_400`, `test_edge_cases.py` |
+| **Wallet balance** | Money is only added by a successful recharge and only taken by billing. A database check makes a negative balance impossible. A session cannot start unless balance >= 5 x per-minute rate. | `wallet/models.py`, `wallet/services.py` | `test_cannot_start_below_five_minutes_of_balance`, `test_wallet_debit_never_goes_negative` |
+| **Per-minute billing** | Each started minute is charged once at the session's frozen rate (3 minutes at Rs 50 = Rs 150). One function does all billing, and it can be called any time. | `consultations/services.py` (`_bill_locked`) | `test_happy_flow`, `test_exact_three_minutes_costs_three_minutes` |
+| **Insufficient balance** | If the wallet cannot pay the next minute: the session ends automatically, the wallet stays unchanged (never negative), the reason `system: Insufficient Balance` is recorded, and the paid talk time is saved. | `consultations/services.py` (`_end_by_system`) | `test_balance_runs_out_ends_session_by_system` |
+| **Idempotency** | Recharge: the gateway's `gateway_payment_id` is unique, so the same callback many times credits once. Billing: each (session, minute) can be saved only once, so a minute is never charged twice. Safe under parallel requests too (row locks). | `wallet/services.py`, `consultations/models.py` (`BillingEntry`) | `test_duplicate_callback_credits_only_once`, `test_duplicate_billing_does_not_charge_twice`, `test_concurrency.py` |
+| **Tests** | All 6 required scenarios plus edge cases, permissions and real-thread concurrency tests. A fake clock is used, so no test waits for real minutes. | `*/tests/` | run `pytest` |
+
 ## Run the tests
 
 ```bash
